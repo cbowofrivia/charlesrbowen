@@ -4,7 +4,6 @@ namespace App\Ai\Agents;
 
 use App\Ai\Concerns\HasAnalysisReportSchema;
 use Laravel\Ai\Attributes\MaxTokens;
-use Laravel\Ai\Attributes\Temperature;
 use Laravel\Ai\Attributes\UseCheapestModel;
 use Laravel\Ai\Contracts\Agent;
 use Laravel\Ai\Contracts\HasStructuredOutput;
@@ -12,8 +11,7 @@ use Laravel\Ai\Promptable;
 use Stringable;
 
 #[UseCheapestModel]
-#[Temperature(0.3)]
-#[MaxTokens(4096)]
+#[MaxTokens(16384)]
 class ReportSynthesisAgent implements Agent, HasStructuredOutput
 {
     use HasAnalysisReportSchema, Promptable;

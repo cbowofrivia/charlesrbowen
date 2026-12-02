@@ -5,16 +5,19 @@
         "claude_code",
         "codex"
     ],
+    "cloud": true,
     "guidelines": true,
     "mcp": true,
     "nightwatch_mcp": false,
     "sail": false,
     "skills": [
+        "infer-conventions",
+        "deploying-to-cloud",
         "ai-sdk-development",
         "laravel-best-practices",
+        "testing-best-practices",
         "configure-nightwatch",
         "wayfinder-development",
-        "pest-testing",
         "inertia-vue-development",
         "tailwindcss-development"
     ]
