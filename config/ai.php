@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'default' => env('AI_PROVIDER', 'anthropic'),
+    'default' => env('AI_PROVIDER', 'openai'),
     'default_for_images' => 'gemini',
     'default_for_audio' => 'openai',
     'default_for_transcription' => 'openai',
@@ -53,6 +53,12 @@ return [
         'anthropic' => [
             'driver' => 'anthropic',
             'key' => env('ANTHROPIC_API_KEY'),
+            'models' => [
+                'text' => [
+                    'default' => env('ANTHROPIC_TEXT_MODEL', 'claude-haiku-5-5'),
+                    'cheapest' => env('ANTHROPIC_TEXT_MODEL', 'claude-haiku-5-5'),
+                ],
+            ],
         ],
 
         'azure' => [
@@ -109,6 +115,12 @@ return [
             'driver' => 'openai',
             'key' => env('OPENAI_API_KEY'),
             'url' => env('OPENAI_URL', 'https://api.openai.com/v1'),
+            'models' => [
+                'text' => [
+                    'default' => env('OPENAI_TEXT_MODEL', 'gpt-6.1-terra'),
+                    'cheapest' => env('OPENAI_TEXT_MODEL', 'gpt-6.1-terra'),
+                ],
+            ],
         ],
 
         'openrouter' => [

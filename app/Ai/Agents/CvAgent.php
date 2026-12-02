@@ -5,18 +5,18 @@ namespace App\Ai\Agents;
 use App\Models\Conversation;
 use App\Services\SystemPromptService;
 use Laravel\Ai\Attributes\MaxTokens;
-use Laravel\Ai\Attributes\Temperature;
 use Laravel\Ai\Attributes\UseCheapestModel;
 use Laravel\Ai\Contracts\Agent;
 use Laravel\Ai\Contracts\Conversational;
+use Laravel\Ai\Contracts\HasProviderOptions;
+use Laravel\Ai\Enums\Lab;
 use Laravel\Ai\Messages\Message;
 use Laravel\Ai\Promptable;
 use Stringable;
 
 #[UseCheapestModel]
-#[Temperature(0.3)]
-#[MaxTokens(1024)]
-class CvAgent implements Agent, Conversational
+#[MaxTokens(4096)]
+class CvAgent implements Agent, Conversational, HasProviderOptions
 {
     use Promptable;
 
@@ -33,6 +33,20 @@ class CvAgent implements Agent, Conversational
     public function instructions(): Stringable|string
     {
         return $this->promptService->getPrompt();
+    }
+
+    /**
+     * Keep reasoning light for conversational replies to reduce latency and cost.
+     *
+     * @return array<string, mixed>
+     */
+    public function providerOptions(Lab|string $provider): array
+    {
+        return match ($provider instanceof Lab ? $provider->value : $provider) {
+            Lab::OpenAI->value => ['reasoning' => ['effort' => 'low']],
+            Lab::Anthropic->value => ['output_config' => ['effort' => 'low']],
+            default => [],
+        };
     }
 
     /**
